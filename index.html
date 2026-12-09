@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split Bill Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">💰</span>
+      <h1>Split Bill Tracker</h1>
+    </div>
+    <div class="group-bar" id="group-bar" hidden>
+      <label for="group-select">Group</label>
+      <select id="group-select"></select>
+      <button id="new-group-btn" class="btn">+ New group</button>
+      <button id="delete-group-btn" class="btn btn-danger-outline">Delete group</button>
+    </div>
+  </header>
+
+  <div class="new-group-form" id="new-group-form" hidden>
+    <input id="new-group-name" type="text" placeholder="Group name (e.g. Trip to Lisbon)" maxlength="60" />
+    <input id="new-group-currency" type="text" placeholder="Currency symbol" value="$" maxlength="4" class="currency-input" />
+    <button id="create-group-btn" class="btn btn-primary">Create group</button>
+    <button id="cancel-group-btn" class="btn">Cancel</button>
+  </div>
+
+  <main id="app" hidden>
+    <section class="column">
+      <div class="card">
+        <h2>Members</h2>
+        <form id="member-form" class="inline-form">
+          <input id="member-name" type="text" placeholder="Add a member…" maxlength="40" required />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <ul id="member-list" class="member-list"></ul>
+        <p id="members-empty" class="empty-hint" hidden>No members yet — add at least two to start splitting expenses.</p>
+      </div>
+
+      <div class="card">
+        <h2>Add expense</h2>
+        <form id="expense-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="expense-description">Description</label>
+              <input id="expense-description" type="text" placeholder="e.g. Dinner at tavern" maxlength="80" required />
+            </div>
+            <div class="field field-amount">
+              <label for="expense-amount">Amount</label>
+              <input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="expense-payer">Paid by</label>
+            <select id="expense-payer" required></select>
+          </div>
+          <fieldset class="split-fieldset">
+            <legend>Split</legend>
+            <div class="split-type">
+              <label><input type="radio" name="split-type" value="equal" checked /> Equal</label>
+              <label><input type="radio" name="split-type" value="custom" /> Custom</label>
+            </div>
+            <div id="equal-split-box">
+              <p class="hint">Select who shares this expense:</p>
+              <div id="equal-split-members" class="checkbox-grid"></div>
+            </div>
+            <div id="custom-split-box" hidden>
+              <p class="hint">Enter each member's share:</p>
+              <div id="custom-split-inputs" class="custom-grid"></div>
+              <p id="custom-split-status" class="hint"></p>
+            </div>
+          </fieldset>
+          <p id="expense-error" class="error" hidden></p>
+          <button class="btn btn-primary btn-wide" type="submit">Log expense</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Expenses</h2>
+        <ul id="expense-list" class="expense-list"></ul>
+        <p id="expenses-empty" class="empty-hint" hidden>No expenses logged yet.</p>
+      </div>
+    </section>
+
+    <section class="column">
+      <div class="card">
+        <h2>Balances</h2>
+        <ul id="balance-list" class="balance-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Settle up</h2>
+        <p class="hint">Simplified — the fewest payments to clear all debts.</p>
+        <ul id="settle-list" class="settle-list"></ul>
+        <p id="settled-banner" class="all-settled" hidden>🎉 Everyone is settled up!</p>
+      </div>
+
+      <div class="card">
+        <h2>Settled payments</h2>
+        <ul id="settlement-list" class="settlement-list"></ul>
+        <p id="settlements-empty" class="empty-hint" hidden>No payments settled yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="welcome card" id="welcome" hidden>
+    <h2>Welcome 👋</h2>
+    <p>Create a group to start tracking shared expenses with friends, roommates, or travel buddies.</p>
+    <button id="welcome-new-group-btn" class="btn btn-primary">Create your first group</button>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
